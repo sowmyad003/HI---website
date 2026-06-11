@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HI Rewards</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:20px;
+width:320px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.2);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px 0;
+}
+
+button{
+padding:10px 20px;
+border:none;
+background:#007bff;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+h1{
+color:#007bff;
+}
+
+.score{
+font-size:24px;
+color:green;
+font-weight:bold;
+}
+
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h1>HI Rewards</h1>
+
+<div id="login">
+<input type="text" id="username" placeholder="Enter username">
+<br>
+<button onclick="login()">Login</button>
+</div>
+
+<div id="app" style="display:none">
+
+<h3 id="welcome"></h3>
+
+<input type="text" id="msg" placeholder="Type HI">
+<br>
+<button onclick="earn()">Send</button>
+
+<p class="score">Coins: <span id="coins">0</span></p>
+
+<h3>Leaderboard</h3>
+<p id="leaderboard"></p>
+
+</div>
+
+</div>
+
+<script>
+
+let currentUser="";
+let coins=0;
+
+function login(){
+
+currentUser=document.getElementById("username").value;
+
+if(!currentUser){
+alert("Enter username");
+return;
+}
+
+coins=Number(localStorage.getItem(currentUser)||0);
+
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+document.getElementById("welcome").innerText="Welcome "+currentUser;
+document.getElementById("coins").innerText=coins;
+
+showLeaderboard();
+}
+
+function earn(){
+
+let msg=document.getElementById("msg").value.trim().toUpperCase();
+
+if(msg==="HI"){
+coins++;
+localStorage.setItem(currentUser,coins);
+document.getElementById("coins").innerText=coins;
+showLeaderboard();
+alert("You earned 1 coin");
+}else{
+alert("Type HI");
+}
+}
+
+function showLeaderboard(){
+
+let text="";
+
+for(let i=0;i<localStorage.length;i++){
+
+let key=localStorage.key(i);
+let value=localStorage.getItem(key);
+
+text+=key+" : "+value+" coins<br>";
+}
+
+document.getElementById("leaderboard").innerHTML=text;
+}
+
+</script>
+
+</body>
+</html>
